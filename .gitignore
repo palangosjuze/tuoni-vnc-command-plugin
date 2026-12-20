@@ -1,0 +1,33 @@
+# Gradle and Java build outputs
+.gradle/
+build/
+*.class
+
+# .NET build outputs
+[Bb]in/
+[Oo]bj/
+*.pdb
+
+# IDE state and user preferences
+.vs/
+.idea/
+*.iml
+*.iws
+*.ipr
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Build logs
+*.log
+*.binlog
+
+# Generated resource copied by the execunit build
+java-plugin/src/main/resources/*.shellcode
+
+# Local submission material (docs/demo.mp4 is the compressed copy)
+/video.mp4
+/SUBMISSION.md

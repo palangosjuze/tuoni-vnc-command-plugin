@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <ProjectGuid>{58ED0C45-1EC2-494E-AB30-41AFAFCB911F}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>VncCommandExecUnit</RootNamespace>
+    <AssemblyName>command-vnc-execunit</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <WarningLevel>4</WarningLevel>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Compile Include="Program.cs" />
+    <Compile Include="NativeBridge.cs" />
+    <Compile Include="RelayProtocol.cs" />
+    <Compile Include="RfbSession.cs" />
+    <Compile Include="VncConfiguration.cs" />
+    <Compile Include="Win32Desktop.cs" />
+    <Compile Include="exec-unit-utils\TLV.cs" />
+    <Compile Include="exec-unit-utils\CommunicationNamedPipes.cs" />
+    <Compile Include="exec-unit-utils\CommunicationNamedPipesCommand.cs" />
+    <None Include="App.config" />
+  </ItemGroup>
+  <Import Project="exec-unit-utils\ExecUnitFormats.targets" />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
